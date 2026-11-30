@@ -72,6 +72,7 @@ No install needed — it's a single static file.
 # Option 1: just open it
 open index.html          # macOS
 xdg-open index.html      # Linux
+start index.html         # Windows
 # or double-click it on Windows
 
 # Option 2: serve it locally
