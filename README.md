@@ -43,26 +43,34 @@ volatility clustering, occasional large negative jumps, and small-sample rarity 
   anywhere (GitHub Pages, Netlify, Vercel, or literally opening the file) with zero setup.
 - **State model:** a single `params` object (threshold, holding period, entry timing,
   cost) drives Clarify → Define → Test → Learn. Changing a parameter and re-running is a
-  first-class action (see the "Change assumptions & re-run" button on the Learn screen),
+  first‑class action (see the "Change assumptions & re‑run" button on the Learn screen),
   because a big part of "thinking like a researcher" is checking whether a result is
   robust to nearby settings, not just accepting one number.
-- **Rendering:** plain `<canvas>` for the price chart and forward-return histogram —
+- **Rendering:** plain `<canvas>` for the price chart and forward‑return histogram —
   no charting library, kept intentionally lightweight.
 - **Design direction:** a "research notebook" aesthetic (paper background, serif
-  headings, monospace for data labels/figures) rather than a dark trading-terminal
+  headings, monospace for data labels/figures) rather than a dark trading‑terminal
   look — chosen because the product is about *evidence and reasoning*, not live trading.
 
 ## Key assumptions (see `THINKING_NOTE.md` for full reasoning)
 
-- "Sharp fall" = single-day close-to-close return ≤ threshold (default −2%), not a
-  multi-day drawdown — editable in the Clarify step.
-- Entry at the **next** day's close (not the fall day's own close) to avoid look-ahead
+- "Sharp fall" = single‑day close‑to‑close return ≤ threshold (default −2%), not a
+  multi‑day drawdown — editable in the Clarify step.
+- Entry at the **next** day's close (not the fall day's own close) to avoid look‑ahead
   bias.
-- Flat illustrative round-trip cost (default 0.10%) — real slippage on volatile days is
+- Flat illustrative round‑trip cost (default 0.10%) — real slippage on volatile days is
   likely higher.
 - "NIFTY" is treated as the index level (a simplification — the index itself isn't
   directly tradeable; a real version would need to pick futures/ETF and model that
   instrument's specific costs).
+
+## Files
+
+- **`index.html`** – the sole application file; open it directly in a browser or serve
+  it locally as described below.
+- **`README.md`** – this documentation.
+- **`THINKING_NOTE.md`** – detailed design rationale and experiment definition.
+- **`AI_USAGE_NOTE.md`** – disclosure of AI assistance used during development.
 
 ## How to run
 
@@ -72,7 +80,8 @@ No install needed — it's a single static file.
 # Option 1: just open it
 open index.html          # macOS
 xdg-open index.html      # Linux
-# or double-click it on Windows
+start index.html         # Windows (cmd)
+# or double‑click it in Explorer/Finder.
 
 # Option 2: serve it locally
 python3 -m http.server 8000
@@ -86,12 +95,12 @@ GitHub Pages on the `main` branch — no build command required.
 
 - Add a **sensitivity scan** (heatmap of edge across a grid of thresholds × holding
   periods) instead of a single point estimate, to make overfitting visually obvious.
-- Support a **multi-day drawdown** definition of "sharp fall" as a toggle, and let the
+- Support a **multi‑day drawdown** definition of "sharp fall" as a toggle, and let the
   user compare both definitions side by side.
 - Swap the simulator for a real historical NIFTY series (with the same interface), and
   show simulated vs. real results side by side so the user can see how much of the
   result depends on the specific data source.
-- Add a basic significance measure (e.g. a permutation test against random-day samples
+- Add a basic significance measure (e.g. a permutation test against random‑day samples
   of the same size) instead of only reporting the raw event count as a confidence proxy.
 - Persist experiment runs so a user can compare several parameter settings at once
   rather than overwriting the last run.
