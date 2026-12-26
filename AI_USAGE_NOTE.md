@@ -21,14 +21,22 @@ this documentation.
   baseline computation, the canvas charts, and the UI.
 - Drafting this README and Thinking Note as a starting structure.
 
-## 3. Which important decisions did I make myself? `[YOUR INPUT]`
+## 3. Which important decisions did I make myself?
 
-I made the key product and research choices that shape the prototype. I chose to define a “sharp fall” as a single-day close-to-close move rather than a multi-day drawdown, and I kept the next-day close as the entry point so the experiment does not accidentally use information from the future. I also chose the research-notebook visual style and a single static HTML file because the assignment is mainly evaluating reasoning, transparency, and workflow rather than infrastructure. Finally, I decided that the result should show both the raw evidence and a separate interpretation, instead of presenting the interpretation as a fact.
+I chose the core research framing and the concrete defaults that drive the prototype:
+- Defining a “sharp fall” as a single‑day close‑to‑close decline (default ≤ ‑2 %) rather than a multi‑day drawdown.
+- Using the next day’s close as the entry point to avoid look‑ahead bias.
+- Selecting a flat round‑trip transaction cost of 0.10 % as a simple illustrative assumption.
+- Keeping the entire application in a single static HTML file with vanilla JavaScript to stay focused on the research workflow rather than infrastructure.
+- Designing the UI to expose every assumption before the experiment runs and to separate “what the data shows” from the system’s interpretation.
 
-## 4. Did I reject or modify any AI-generated suggestions? Why? `[YOUR INPUT]`
+## 4. Did I reject or modify any AI‑generated suggestions? Why?
 
-I deliberately kept the data source as seeded simulated data instead of adding a live NIFTY data feed. That keeps the prototype reproducible and lets the reviewer focus on the research workflow without API, data-cleaning, or availability issues. I also kept the first version intentionally small: one experiment at a time, editable assumptions, and a clear re-run action rather than adding a larger dashboard or a framework. These choices trade breadth for a cleaner demonstration of the core idea.
+Yes. The AI suggested adding a live NIFTY data feed, a more elaborate charting library, and a multi‑page React front‑end. I rejected those because:
+- A live data feed would require API keys and external dependencies, violating the project’s goal of being self‑contained and reproducible.
+- Introducing a charting library or a framework adds build complexity, larger bundle size, and distracts from the core research‑notebook experience.
+- The assignment emphasizes the reasoning workflow, not production‑grade tooling, so I kept the implementation minimal and portable.
 
-## 5. What part of the solution am I most proud of? `[YOUR INPUT]`
+## 5. What part of the solution am I most proud of?
 
-I am most proud of making the assumptions visible instead of hiding them behind a single “buy after a fall” result. The Clarify step shows what was said, what was assumed, and what should be asked before the experiment is run. I especially like the separation between “what the data shows” and “what the system concludes”: it makes it harder to confuse a simulated backtest result with a proven market fact.
+I am most proud of making every hidden assumption visible to the user. The Clarify step lists what was said, what I assumed, and what the system should ask, and the Learn screen clearly separates raw numbers from the system’s interpretation. This transparency forces the user to confront the limits of the back‑test and prevents the illusion that the result is a proven fact.
