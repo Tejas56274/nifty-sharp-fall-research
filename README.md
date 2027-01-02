@@ -72,7 +72,7 @@ No install needed — it's a single static file.
 # Option 1: just open it
 open index.html          # macOS
 xdg-open index.html      # Linux
-# or double-click it on Windows
+start index.html         # Windows (cmd) or double‑click the file in Explorer
 
 # Option 2: serve it locally
 python3 -m http.server 8000
